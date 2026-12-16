@@ -1,6 +1,5 @@
 import { useRadioPlayer } from "./radio-context";
 import { RadioPlayer } from "./radio-player";
-import { RadioEquipmentModes } from "./radio-equipment";
 import satellite from "@/assets/satellite-clean.webp.asset.json";
 import woman from "@/assets/woman-clean.webp.asset.json";
 
