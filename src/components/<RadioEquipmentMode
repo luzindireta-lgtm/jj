@@ -41,7 +41,6 @@ export function RadioScene() {
       <div className="scene-player">
         <p className="scene-station-name">Rádio Satélite Perdido</p>
         <RadioPlayer />
-        <RadioEquipmentModes />
       </div>
       <RecentTracks />
       <div className="scene-coordinate" aria-hidden="true">UM SINAL / ALÉM DA ÓRBITA</div>
