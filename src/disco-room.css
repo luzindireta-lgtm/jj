@@ -1,0 +1,126 @@
+/* Photographic scene: colors serve legibility, not simulated equipment materials. */
+:root, .dark {
+  --room-black: #11100c;
+  --room-amber: #efa550;
+  --room-paper: #eee2c9;
+  --room-muted: #c0b49e;
+  --room-lcd: #0b1008;
+  --room-status: #a6b97c;
+  --room-border: #766046;
+  --room-bg: #15120e;
+  --room-shade: #080806;
+  --room-overlay: #15120ed9;
+  --room-text-shadow: 0 1px 4px var(--room-shade);
+  --room-text-glow: 0 0 8px color-mix(in srgb, var(--room-amber) 25%, transparent);
+}
+.disco-room { height: 100dvh; min-height: 480px; display: flex; flex-direction: column; overflow: hidden; color: var(--room-paper); background: var(--room-bg); isolation: isolate; }
+.room-back { position: absolute; left: 18px; top: 14px; z-index: 5; color: var(--room-paper); background: var(--room-overlay); font: 12px var(--font-sans); gap: 8px; height: 34px; padding: 0 10px; border-radius: 3px; }
+.room-back:hover, .room-mute:hover { background: var(--room-bg); color: var(--room-paper); }
+.room-back svg { width: 15px; }
+.room-stage { flex: 1; position: relative; min-height: 0; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+.photo-surface { position: relative; width: 100%; height: 100%; min-height: 0; flex: 1 1 auto; aspect-ratio: auto; flex-shrink: 0; overflow: hidden; }
+.photo-coordinates { position: absolute; left: 0; top: 0; width: 1365px; height: 768px; transform-origin: top left; }
+.photo-original, .photo-arm-clear, .photo-arm { position: absolute; inset: 0; width: 1365px; height: 768px; pointer-events: none; }
+.photo-original { object-fit: cover; }
+.photo-record-plane { position: absolute; left: 410px; top: 185px; width: 330px; height: 330px; transform: scaleY(.80606); transform-origin: center; pointer-events: none; border-radius: 50%; overflow: hidden; }
+.photo-record-plane img { width: 100%; height: 100%; display: block; will-change: transform; }
+.photo-record-label { position: absolute; left: 512px; top: 287px; width: 126px; height: 126px; border-radius: 50%; background: var(--room-black); display: grid; place-items: center; pointer-events: none; }
+.photo-record-label { overflow: hidden; }
+.photo-record-label img { position: absolute; left: -512px; top: -287px; width: 1365px; height: 768px; max-width: none; }
+.photo-arm { transform-origin: 888px 248px; transition: transform .8s ease-in-out; }
+.photo-arm.needle-up { transform: rotate(.65deg) translateY(-1.5px); }
+.photo-arm.needle-down { transform: rotate(0); }
+.photo-display { position: absolute; left: 363px; top: 512px; width: 641px; height: 60px; clip-path: polygon(.5% 0,99% 0,100% 100%,0 100%); }
+.photo-walkman-display { position: absolute; left: 1074px; top: 445px; width: 76px; height: 32px; overflow: hidden; }
+.disco-display.walkman-photo-display { padding: 1px 2px; }
+.walkman-photo-display .disco-display-heading { display: none; }
+.disco-display.walkman-photo-display strong { font: 600 8px/1.25 var(--font-sans); white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.walkman-photo-display .disco-display-artist { font: 7px/1.2 var(--font-sans); }
+.disco-display { box-sizing: border-box; width: 100%; height: 100%; padding: 10px 14px 6px; background: var(--room-lcd); color: var(--room-amber); }
+.disco-display-heading { display: flex; justify-content: space-between; gap: 12px; color: var(--room-status); font: 9px var(--font-cassette); }
+.room-status::before { content: ''; display: inline-block; width: 4px; height: 4px; margin-right: 6px; border-radius: 50%; background: var(--room-muted); }
+.room-status.active::before { background: var(--room-status); }
+.disco-display strong { display: block; font: 600 18px/1.55 var(--font-led); color: var(--room-amber); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: var(--room-text-glow); }
+.disco-display-artist { display: block; font: 13px/1.3 var(--font-cassette); color: var(--room-paper); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.photo-play { position: absolute; left: 369px; top: 581px; width: 63px; height: 40px; }
+.photo-display .disco-display { padding: 5px 8px; }
+.photo-display .disco-display strong { font-size: 15px; line-height: 1.4; }
+.photo-display .disco-display-artist { font-size: 11px; }
+.room-mobile-display { display: none; }
+.disco-physical-play { width: 100%; height: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--room-black); flex-direction: column; gap: 0; }
+.disco-physical-play:hover { background: transparent; color: var(--room-black); }
+.disco-physical-play svg { width: 24px; height: 20px; background: var(--room-paper); }
+.disco-physical-play span { width: 40px; font: 10px/14px var(--font-cassette); background: var(--room-paper); }
+.room-history { position: absolute; z-index: 3; top: 20px; left: 22px; right: auto; width: 220px; pointer-events: none; text-shadow: var(--room-text-shadow); }
+.room-history-heading { display: flex; align-items: center; gap: 16px; padding-bottom: 9px; font: 9px var(--font-mono); }
+.room-history-heading small { margin-left: auto; color: var(--room-muted); font-size: 8px; }
+.room-history ol { margin: 0; padding: 0; list-style: none; }
+.room-history li { display: flex; gap: 8px; padding: 7px 0; }
+.room-history li > span { font: 8px var(--font-mono); color: var(--room-amber); padding-top: 3px; }
+.room-history li > div { min-width: 0; }
+.room-history li strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font: 500 11px/1.4 var(--font-sans); }
+.room-history li small { display: block; color: var(--room-muted); font: 10px/1.4 var(--font-sans); margin-top: 2px; overflow-wrap: anywhere; }
+.room-history > p { font: 11px/1.6 var(--font-sans); color: var(--room-muted); }
+.room-controls { height: 66px; flex-shrink: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 6px 24px; background: var(--room-bg); }
+.room-transport { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.room-transport > div { min-width: 0; }
+.room-play { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; background: transparent; color: var(--room-paper); border: 1px solid var(--room-border); }
+.room-play:hover { background: var(--room-overlay); color: var(--room-paper); }
+.room-play svg { width: 17px; height: 17px; }
+.room-transport-state { display: block; margin-bottom: 3px; font: 7px var(--font-mono); color: var(--room-amber); }
+.room-transport strong { display: block; font: 500 12px/1.35 var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 520px; }
+.room-transport small { display: block; font: 10px/1.5 var(--font-sans); color: var(--room-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.room-volume-controls, .room-volume { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.room-volume > svg { display: none; }
+.room-mute { color: var(--room-muted); }
+.volume-dial-wrap { position: relative; width: 42px; height: 48px; padding: 2px; }
+.volume-dial { position: relative; width: 38px; height: 38px; border-radius: 50%; background: var(--room-bg); border: 1px solid var(--room-muted); cursor: ns-resize; touch-action: none; user-select: none; }
+.volume-dial:focus-visible { outline: 2px solid var(--room-amber); outline-offset: 3px; }
+.dial-face { position: absolute; inset: 4px; border-radius: 50%; will-change: transform; }
+.dial-face i { position: absolute; width: 2px; height: 9px; top: 1px; left: calc(50% - 1px); background: var(--room-paper); }
+.dial-min, .dial-max { position: absolute; bottom: -1px; font: 7px var(--font-mono); color: var(--room-muted); }.dial-min { left: -2px; }.dial-max { right: -3px; }
+.dial-caption > span { font: 7px var(--font-mono); display: block; color: var(--room-muted); margin-bottom: 3px; }
+.dial-caption output { display: block; min-width: 34px; font: 14px var(--font-cassette); color: var(--room-paper); }
+.dial-caption output small { font-size: 9px; margin-left: 2px; color: var(--room-muted); }
+.room-error { font: 11px/1.5 var(--font-sans); color: var(--room-amber); max-width: 220px; }
+@media (max-width: 700px) {
+  .disco-room { min-height: 0; }
+  .room-stage { flex-direction: column; justify-content: flex-start; align-items: stretch; overflow-y: auto; }
+  .photo-surface { width: 100%; height: auto; min-height: 0; flex: 0 0 auto; aspect-ratio: 1672 / 858; margin: 0; overflow: visible; margin-bottom: 112px; }
+  .room-mobile-display { display: block; position: absolute; top: 100%; width: 100%; height: 112px; }
+  .room-mobile-display .disco-display { padding: 16px 18px; }
+  .room-mobile-display .disco-display-heading { font-size: 8px; }
+  .room-mobile-display .disco-display strong { font: 600 19px/1.4 var(--font-cassette); white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .room-mobile-display .disco-display-artist { font-size: 14px; }
+  .room-play { width: 44px; height: 44px; }
+  .room-history { position: relative; top: auto; left: auto; right: auto; width: auto; align-self: stretch; margin: 18px 20px 12px; order: 2; }
+  .room-history ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  .room-history li { padding: 6px 0; }.room-history li strong { font-size: 11px; }
+  .room-controls { height: 78px; padding: 8px 14px max(8px, env(safe-area-inset-bottom)); gap: 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .room-transport { flex: 1; gap: 9px; }.room-transport strong { max-width: 100%; }
+  .room-volume-controls { gap: 0; }.room-mute, .dial-caption { display: none; }
+  .room-error { position: absolute; bottom: 74px; left: 14px; right: 14px; max-width: none; padding: 6px; background: var(--room-bg); }
+}
+@media (max-height: 540px) and (min-width: 701px) { .room-history { width: 145px; }.room-history li { padding: 3px 0; }.room-history li strong { -webkit-line-clamp: 1; } }
+@media (prefers-reduced-motion: reduce) { .photo-arm { transition: none; }.photo-record-plane img, .dial-face { will-change: auto; } }
+
+
+/* Cover the viewport with the unchanged photograph and its registered moving layers. */
+.disco-room { position: relative; width: 100vw; height: 100dvh; min-height: 0; }
+.room-stage { position: absolute; inset: 0 0 66px; width: 100%; }
+.photo-surface { width: 100%; height: 100%; }
+.photo-coordinates { will-change: transform; }
+.room-controls { margin-top: auto; position: relative; width: 100%; }
+@media (min-width: 701px) {
+  .photo-surface { height: 100%; }
+  .room-history { top: 22px; left: 26px; width: min(245px, 18vw); }
+}
+@media (max-width: 700px) {
+  .disco-room { height: 100dvh; min-height: 0; }
+  .room-stage { display: block; overflow: hidden; bottom: 78px; }
+  .photo-surface { width: 100%; height: 100%; aspect-ratio: auto; margin: 0; overflow: hidden; }
+  .room-mobile-display { display: none; }
+  .room-history { position: absolute; top: 14px; left: 14px; width: 180px; margin: 0; }
+  .room-history ol { grid-template-columns: minmax(0, 1fr); }
+  .room-controls { position: relative; flex: 0 0 78px; }
+}

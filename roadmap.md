@@ -1,0 +1,21 @@
+# Rádio Satélite Perdido
+- [x] Construir composição espacial em elementos independentes e navegação.
+- [x] Integrar player de áudio, volume e dados públicos do AzuraCast com configuração explícita.
+- [x] Preparar programação manual ou pública sem dados inventados.
+- [x] Verificar controles, navegação e composição em computador e celular.
+- [x] Validar transmissão real nos endereços públicos fornecidos da estação.
+- [x] Diminuir a menina no computador e tablet, posicionar o satélite atrás da agulha e manter o vinil girando.
+- [x] Finalizar a composição editorial da página inicial sem alterar transmissão/API.
+- [x] Criar DISCO com vitrola, sequência braço/agulha/rotação e controles compartilhados.
+- [x] Criar CASSETE com compartimento animado e carretéis vinculados à reprodução.
+- [x] Verificar os três modos, fechamento sem interrupção e adaptação computador/tablet/celular.
+- [x] Substituir a apresentação 3D de DISCO pela fotografia original, com camadas fotográficas alinhadas e visor real, preservando áudio e CASSETE.
+- [x] Integrar dois comandos sincronizados, volume giratório e últimas cinco faixas reais.
+- [x] Verificar navegação, mecânica, controles e enquadramento em computador e celular.
+- [x] Aplicar nova fotografia ampliada e sincronizar visor do Walkman, sem mudar a mecânica.
+- [x] Centralizar e manter Cassete inteiro no celular.
+- [x] Destacar música atual e artista antes das últimas cinco faixas na página inicial móvel.
+- [x] Ajustar alinhamento e controles do Disco no celular e verificar os três modos.
+- [x] Substituir apenas a fotografia do Disco e preencher a tela com proporção preservada, mantendo rodapé e camadas móveis alinhadas.
+- [x] Verificar reprodução real, pausa, disco e agulha em computador e celular após a substituição visual.
+- [x] Subir a composição da Vitrola, corrigir logo giratória sem deformação e alinhar texto do Walkman, preservando fotografia e áudio.

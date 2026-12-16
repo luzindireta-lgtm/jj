@@ -1,0 +1,330 @@
+/* Acabamento vintage para os equipamentos e histórico da página inicial. */
+
+:root {
+  --font-led: "Orbitron", "DM Mono", monospace;
+  --font-cassette: "Share Tech Mono", "DM Mono", monospace;
+}
+
+/* A página inicial troca o vinil decorativo pelo registro das últimas faixas. */
+.recent-tracks {
+  position: absolute;
+  z-index: 2;
+  left: clamp(22px, 4.5vw, 72px);
+  bottom: clamp(26px, 7vh, 76px);
+  width: min(330px, 27vw);
+  padding: 18px 19px 14px;
+  color: #e8d5ad;
+  background:
+    linear-gradient(145deg, rgba(61, 39, 25, .96), rgba(24, 19, 16, .98) 70%),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.025) 3px 4px);
+  border: 1px solid rgba(193, 143, 82, .58);
+  outline: 1px solid rgba(15, 11, 8, .8);
+  outline-offset: 4px;
+  box-shadow: 0 18px 42px rgba(0,0,0,.45), inset 0 1px rgba(255,235,190,.12);
+}
+.recent-tracks-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(210, 169, 112, .28);
+  color: #d9b77f;
+  font: 9px var(--font-mono);
+  letter-spacing: .13em;
+}
+.recent-tracks-heading small { margin-left: auto; color: #9d8765; font-size: 8px; }
+.recent-tracks-led { width: 6px; height: 6px; border-radius: 50%; background: #df7443; box-shadow: 0 0 8px rgba(223,116,67,.6); }
+.recent-tracks ol { list-style: none; margin: 0; padding: 3px 0 0; }
+.recent-tracks li { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 10px 0; border-bottom: 1px solid rgba(210,169,112,.13); }
+.recent-tracks li:last-child { border-bottom: 0; }
+.recent-track-index { color: #a7794c; font: 10px var(--font-mono); }
+.recent-track-copy { display: block; flex: 1; min-width: 0; }
+.recent-track-copy strong { display: block; overflow: hidden; color: #f1dfbd; font: 500 11px var(--font-cassette); letter-spacing: .025em; text-overflow: ellipsis; white-space: nowrap; }
+.recent-track-copy small { display: block; overflow: hidden; margin-top: 3px; color: #a99a80; font: 9px var(--font-mono); text-overflow: ellipsis; white-space: nowrap; }
+.recent-tracks time { color: #b38b5c; font: 9px var(--font-mono); }
+.recent-tracks-empty { color: #c1ad8c; font: 10px/1.6 var(--font-mono); }
+.recent-tracks > p { margin: 11px 0 0; color: #8d7658; font: 7px var(--font-mono); letter-spacing: .16em; }
+
+/* Visor de sete segmentos/relógio digital, em âmbar, para a faixa atual. */
+.equipment-display strong {
+  color: #ffad52;
+  font-family: var(--font-led);
+  font-size: clamp(13px, 1.25vw, 18px);
+  font-weight: 700;
+  letter-spacing: .045em;
+  line-height: 1.55;
+  text-shadow: 0 0 5px rgba(255, 137, 49, .5), 0 0 13px rgba(255, 105, 24, .25);
+}
+.equipment-display .display-artist {
+  color: #d8b47d;
+  font-family: var(--font-cassette);
+  font-size: 13px;
+  letter-spacing: .06em;
+}
+.display-heading { font-family: var(--font-cassette); letter-spacing: .08em; }
+
+/* O toca-discos vira um objeto sobre uma superfície de madeira, não um card solto. */
+.equipment-modal-disco {
+  max-width: 920px;
+  width: min(92vw, 920px);
+  padding: 25px 26px 30px;
+  gap: 20px;
+  background:
+    radial-gradient(ellipse at 50% 32%, rgba(193,139,78,.19), transparent 58%),
+    repeating-linear-gradient(2deg, rgba(255,224,173,.035) 0 2px, transparent 2px 8px),
+    linear-gradient(135deg, #4b2d1d 0%, #211710 48%, #120f0c 100%);
+  border: 1px solid rgba(209,161,99,.65);
+  border-radius: 8px;
+  box-shadow: 0 28px 90px rgba(0,0,0,.72), inset 0 1px rgba(255,226,181,.16);
+}
+.equipment-modal-disco::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(223,184,129,.19);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.equipment-modal-disco .equipment-modal-title {
+  position: relative;
+  z-index: 1;
+  padding: 0 18px 5px 3px;
+  color: #f0d7ad;
+  font: 500 18px var(--font-cassette);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.equipment-modal-disco .equipment-modal-title > span { color: #b99a72; font: 9px var(--font-cassette); letter-spacing: .12em; }
+.equipment-modal-disco .turntable {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,218,167,.035) 0 2px, transparent 2px 7px),
+    linear-gradient(135deg, #9b6339, #4b2d1c 48%, #24170f);
+  border: 7px solid #382216;
+  border-bottom-width: 13px;
+  border-radius: 5px;
+  box-shadow: 0 18px 38px rgba(0,0,0,.55), inset 0 1px rgba(255,226,180,.28);
+}
+.equipment-modal-disco .turntable-top {
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.10) 0 1px, transparent 1px 4px),
+    linear-gradient(115deg, #c5b89c, #8d8069 55%, #b8a88c);
+  border-color: #5c4935;
+  box-shadow: inset 0 0 20px rgba(45,30,18,.38);
+}
+.equipment-modal-disco .turntable-front {
+  background: linear-gradient(180deg, #1a1510, #090806);
+  border: 1px solid #4d3825;
+  padding: 14px;
+}
+.equipment-modal-disco .equipment-display {
+  background: linear-gradient(180deg, #10190e, #090f08);
+  border-color: #050805;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,.8), 0 0 0 1px rgba(161,120,67,.22);
+}
+.equipment-modal-disco .equipment-controls { color: #e9d5b1; }
+.equipment-modal-disco .equipment-volume { color: #d6bd94; }
+.equipment-modal-disco .physical-key { font-family: var(--font-cassette); }
+
+/* Walkman com lettering técnico e labels impressos, em vez da tipografia genérica. */
+.walkman-top, .walkman-brand > span, .cassette-label, .cassette-bottom,
+.walkman-bottom, .door-caption, .walkman .display-heading,
+.walkman .equipment-volume label, .walkman .physical-key span {
+  font-family: var(--font-cassette);
+  letter-spacing: .07em;
+}
+.walkman-brand strong {
+  font-family: var(--font-led);
+  font-size: 19px;
+  letter-spacing: .08em;
+}
+.walkman .equipment-display strong {
+  font-size: 13px;
+  letter-spacing: .035em;
+}
+.walkman .equipment-display .display-artist { font-size: 12px; }
+.cassette-label { font-size: 8px; letter-spacing: .08em; }
+
+/* Em celulares, o modo cassete ocupa toda a tela: o próprio aparelho vira a interface. */
+@media (max-width: 700px) {
+  .recent-tracks {
+    position: relative;
+    inset: auto;
+    grid-area: history;
+    width: 100%;
+    max-width: none;
+    padding: 12px 14px 10px;
+  }
+  .recent-tracks li { padding: 7px 0; }
+  .recent-tracks-heading { font-size: 8px; padding-bottom: 8px; }
+  .recent-tracks > p { margin-top: 7px; }
+  .equipment-modal-cassete {
+    position: fixed !important;
+    inset: 0 !important;
+    transform: none !important;
+    translate: none !important;
+    width: 100vw !important;
+    max-width: none !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow-y: auto !important;
+    margin: 0 !important;
+    padding: max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom)) !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 22px;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background:
+      radial-gradient(ellipse at 50% 38%, rgba(191,132,72,.23), transparent 58%),
+      repeating-linear-gradient(4deg, rgba(255,226,184,.035) 0 2px, transparent 2px 9px),
+      linear-gradient(145deg, #50311f, #211710 55%, #100d0a) !important;
+    box-shadow: none !important;
+  }
+  .equipment-modal-cassete::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(225,185,128,.24);
+    pointer-events: none;
+  }
+  .equipment-modal-cassete .equipment-modal-title {
+    flex-shrink: 0;
+    width: 100%;
+    padding: 0 34px 0 4px;
+    color: #f0d7ad;
+    font-family: var(--font-cassette);
+    text-transform: uppercase;
+  }
+  .equipment-modal-cassete .walkman {
+    width: min(100%, 360px);
+    min-width: 0;
+    flex-shrink: 0;
+    margin: auto;
+  }
+  .equipment-modal-cassete .walkman-shell { padding: 22px 20px 18px; }
+  .equipment-modal-cassete .walkman .equipment-display strong { font-size: 14px; }
+  .equipment-modal-cassete .walkman .equipment-display { padding: 12px; }
+  .equipment-modal-cassete .walkman .physical-key { height: 52px; }
+  .radio-scene { grid-template-areas: "player player" "history history" "sat woman"; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .scene-player { min-width: 0; width: 100%; transform: none; }
+  .scene-player .track-details, .scene-player .track-details > div { min-width: 0; }
+  .scene-player .track-details h1 { display: block; font: 700 28px/1.2 var(--font-display); overflow-wrap: anywhere; }
+  .scene-player .track-artist { display: block; font-size: 17px; }
+  .equipment-modal-cassete .walkman .physical-keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .equipment-modal-cassete .walkman .physical-key { width: 100%; min-width: 0; padding-inline: 0; }
+  .equipment-modal-cassete .equipment-modal-title { min-width: 0; gap: 8px; flex-wrap: wrap; }
+  .equipment-modal-cassete .walkman .equipment-volume, .equipment-modal-cassete .walkman .equipment-volume label { min-width: 0; }
+}
+@media (max-width: 700px) and (max-height: 700px) {
+  .equipment-modal-cassete { gap: 12px; padding-block: 18px !important; }
+  .equipment-modal-cassete .walkman { width: min(100%, 300px); }
+  .equipment-modal-cassete .walkman-shell { padding: 14px; }
+  .equipment-modal-cassete .cassette-compartment { padding: 8px; margin-bottom: 10px; }
+  .equipment-modal-cassete .walkman-brand { margin-bottom: 10px; }
+  .equipment-modal-cassete .walkman .equipment-display { padding: 8px; }
+  .equipment-modal-cassete .walkman .physical-key { height: 44px; }
+  .equipment-modal-cassete .walkman-bottom { margin-top: 8px; }
+}
+@media (max-width: 380px) {
+  .recent-tracks { left: auto; right: auto; }
+  .recent-track-copy strong { font-size: 10px; }
+  .equipment-modal-cassete .walkman-shell { padding-inline: 15px; }
+}
+
+
+/* Ajustes finais de leitura e enquadramento em telas pequenas. */
+@media (max-width: 700px) {
+  .radio-scene {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "player player" "history history" "sat woman";
+    align-items: start;
+  }
+  .scene-player {
+    grid-area: player;
+    width: 100%;
+    min-width: 0;
+    padding: 18px 14px;
+  }
+  .scene-player .track-details,
+  .scene-player .track-details > div {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .scene-player .track-details h1 {
+    display: block !important;
+    visibility: visible !important;
+    max-width: 100%;
+    font-size: clamp(25px, 7vw, 34px);
+    line-height: 1.16;
+    overflow-wrap: anywhere;
+  }
+  .scene-player .track-artist {
+    display: block !important;
+    visibility: visible !important;
+    margin-top: 7px;
+    font-size: 15px;
+  }
+  .recent-tracks {
+    grid-area: history;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin: 0;
+  }
+  .recent-tracks li { min-width: 0; }
+  .recent-track-copy { min-width: 0; }
+}
+
+
+/* O Walkman sempre cabe na altura útil do celular, sem cortar os controles. */
+@media (max-width: 700px) {
+  .equipment-modal-cassete {
+    box-sizing: border-box;
+    justify-content: center;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+  }
+  .equipment-modal-cassete .equipment-modal-title {
+    flex: 0 0 auto;
+    min-height: 24px;
+  }
+  .equipment-modal-cassete .walkman {
+    box-sizing: border-box;
+    width: min(100%, 360px, calc((100dvh - 170px) * .64));
+    max-width: 100%;
+    min-width: 0;
+    max-height: calc(100dvh - 130px);
+    margin: auto;
+    flex: 0 1 auto;
+  }
+  .equipment-modal-cassete .walkman-shell {
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .equipment-modal-cassete .walkman .equipment-display,
+  .equipment-modal-cassete .walkman .equipment-controls,
+  .equipment-modal-cassete .walkman .equipment-volume {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+@media (max-width: 700px) and (max-height: 620px) {
+  .equipment-modal-cassete {
+    gap: 8px !important;
+    padding-top: max(10px, env(safe-area-inset-top)) !important;
+    padding-bottom: max(10px, env(safe-area-inset-bottom)) !important;
+  }
+  .equipment-modal-cassete .walkman {
+    width: min(100%, calc((100dvh - 100px) * .62));
+  }
+  .equipment-modal-cassete .walkman-shell { padding: 10px 12px; }
+  .equipment-modal-cassete .walkman-brand { margin-bottom: 8px; }
+  .equipment-modal-cassete .cassette-compartment { padding: 6px; margin-bottom: 8px; }
+  .equipment-modal-cassete .tape-window { height: 56px; }
+  .equipment-modal-cassete .tape-roll { width: 46px; height: 46px; }
+  .equipment-modal-cassete .tape-roll-right { width: 42px; height: 42px; }
+  .equipment-modal-cassete .walkman-bottom { margin-top: 6px; }
+  .equipment-modal-cassete .walkman .physical-key { height: 38px; }
+}
